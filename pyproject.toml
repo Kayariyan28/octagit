@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "issue2pr"
+version = "0.2.0"
+description = "CLI agent that turns an issue description into a small, tested code change"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "openai-agents[litellm]",
+  "python-dotenv",
+  "rich",
+]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.0"]
+
+[project.scripts]
+issue2pr = "issue2pr.main:main"
+issue2pr-mcp = "issue2pr.mcp_server:main"
+issue2pr-audit = "issue2pr.audit:main"
+
+[tool.setuptools.packages.find]
+include = ["issue2pr*"]

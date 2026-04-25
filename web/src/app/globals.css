@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Inter:wght@400;500;600;700;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --grid-color: rgba(0, 0, 0, 0.07);
+  --grid-size: 40px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background-color: #ffffff;
+  color: #000000;
+  font-family: 'Inter', system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+}
+
+.hero-text {
+  font-size: clamp(80px, 13vw, 200px);
+  font-weight: 900;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  text-transform: lowercase;
+  color: #000;
+  user-select: none;
+}
+
+.code-token-keyword  { color: #ff79c6; }
+.code-token-string   { color: #f1fa8c; }
+.code-token-comment  { color: #6272a4; }
+.code-token-fn       { color: #50fa7b; }
+.code-token-var      { color: #8be9fd; }
+.code-token-punct    { color: #f8f8f2; }
